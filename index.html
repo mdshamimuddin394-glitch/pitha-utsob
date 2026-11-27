@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pitha Utsob - Winter Warmth</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:sans-serif;background:#FFF7E6;color:#3E2A1A;text-align:center}
+header{background:linear-gradient(#FF9A3D,#FF6B35);color:white;padding:25px 15px;border-radius:0 0 30px 30px}
+header h1{font-size:32px}
+header p{margin-top:8px;font-size:16px}
+.scene{max-width:500px;margin:20px auto;padding:15px}
+.tree{font-size:110px}
+#rosh{font-size:28px;margin:15px 0;font-weight:bold}
+button{border:none;padding:15px 25px;border-radius:30px;font-size:18px;font-weight:bold;cursor:pointer;margin:8px}
+.btn-rosh{background:#FFB300}
+.btn-pitha{background:#E65100;color:white}
+.btn-eat{background:#2E7D32;color:white}
+.pitha-box{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:15px 0}
+.pitha{font-size:50px;background:white;padding:15px;border-radius:20px;box-shadow:0 5px 15px rgba(0,0,0,.1)}
+#msg{background:#FFF3D6;padding:15px;border-radius:15px;margin:15px 0;font-size:18px;min-height:55px}
+.progress{height:18px;background:#FFE0B2;border-radius:20px;overflow:hidden;margin:10px 0}
+#bar{height:100%;width:0%;background:#E65100}
+footer{padding:20px;color:#888;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<h1>🌴 Pitha Utsob 🥞</h1>
+<p>Winter Warmth - বাংলাদেশের শীতের সকাল</p>
+<p>খেজুরের রস দিয়ে পিঠা বানাও!</p>
+</header>
+<div class="scene">
+<div class="tree">🌴🧉</div>
+<p>গাছি মামা গাছে উঠছে... রস পাড়তে ট্যাপ করো!</p>
+<div id="rosh">🧉 রস: 0 হাঁড়ি</div>
+<div class="progress"><div id="bar"></div></div>
+<button class="btn-rosh" onclick="collect()">🧉 রস পাড়ো!</button>
+<button class="btn-pitha" onclick="makePitha()">🥞 পিঠা বানাও!</button>
+<div id="msg">কুয়াশা ভরা সকালে, খেজুরের রসের গন্ধ... চলো শুরু করি!</div>
+<div class="pitha-box" id="pithas"></div>
+<button class="btn-eat" onclick="eat()">😋 পিঠা খাও!</button>
+<p id="score">❤️ উষ্ণতা: 0 | খাওয়া পিঠা: 0</p>
+</div>
+<footer>Made with ❤️ for Deck the Pixels - Shiter Golpo</footer>
+<script>
+let rosh=0, warmth=0, eaten=0;
+let pithaList=['🫓','🥞','🍪','🧇','🥮'];
+let names=['ভাপা পিঠা','চিতই পিঠা','পাটিসাপটা','দুধ চিতই','নকশি পিঠা'];
+function collect(){rosh++;document.getElementById('rosh').innerText='🧉 রস: '+rosh+' হাঁড়ি';document.getElementById('bar').style.width=Math.min(rosh*10,100)+'%';document.getElementById('msg').innerText='টুপ টুপ করে রস পড়ছে... '+rosh+' হাঁড়ি হয়ে গেছে!';}
+function makePitha(){if(rosh<1){document.getElementById('msg').innerText='আগে রস পাড়ো ভাই! রস ছাড়া পিঠা হবে না!';return;}rosh--;let i=Math.floor(Math.random()*5);let div=document.createElement('div');div.className='pitha';div.innerHTML=pithaList[i]+'<br><small style="font-size:12px">'+names[i]+'</small>';document.getElementById('pithas').appendChild(div);warmth+=10;document.getElementById('rosh').innerText='🧉 রস: '+rosh+' হাঁড়ি';document.getElementById('msg').innerText='বাহ! '+names[i]+' হয়ে গেছে! গরম গরম ধোঁয়া উঠছে!';update();}
+function eat(){let all=document.querySelectorAll('.pitha');if(all.length==0){document.getElementById('msg').innerText='আগে পিঠা বানাও, তারপর খাও!';return;}all[all.length-1].remove();eaten++;warmth+=20;document.getElementById('msg').innerText='আহা! কি মজা! মায়ের হাতের পিঠার স্বাদ!';update();}
+function update(){document.getElementById('score').innerText='❤️ উষ্ণতা: '+warmth+' | খাওয়া পিঠা: '+eaten;if(warmth>=100) document.getElementById('msg').innerText='🎉 পিঠা উৎসব সফল! শীতের সকাল এখন উষ্ণ!';}
+</script>
+</body>
+</html>
