@@ -32,7 +32,7 @@ A festive card showing a family eating pitha together in a warm winter home with
 - Generative AI
 
 ## Demo Video
-https://www.youtube.com/watch?v=YOUR_VIDEO_ID
+https://youtube.com/shorts/Ti-zaxbX4UA?si=nKXYKDd7SVW1l_Qn
 
 ## Devpost
 https://devpost.com/software/pitha-utsob-winter-warmth
